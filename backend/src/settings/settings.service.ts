@@ -17,8 +17,8 @@ export interface PublicSettings {
   announcement: { text: string; href: string | null } | null;
 }
 
-/** Placeholder contact until the owner fills it in admin (spec §16). */
-export const DEFAULT_CONTACT: ContactSettings = { zalo: "0384070636", phone: null, email: null, address: null, companyName: null };
+/** Owner contact shown until it is changed in admin (spec §16). */
+export const DEFAULT_CONTACT: ContactSettings = { zalo: "0384070636", phone: "0384070636", email: "leducphuong.hcm@gmail.com", address: null, companyName: null };
 const CONTACT_FIELDS = Object.keys(DEFAULT_CONTACT) as Array<keyof ContactSettings>;
 export const SETTING_KEYS = ["contact", "announcement"] as const;
 

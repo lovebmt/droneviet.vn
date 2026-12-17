@@ -21,35 +21,29 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [combos, drones, articles] = await Promise.all([
+  const [combos, drones, articles, parts, accessories] = await Promise.all([
     listProducts("combo"),
     listProducts("drone", { featured: true }),
     listArticles({ limit: 2 }),
+    listProducts("part"),
+    listProducts("accessory"),
   ]);
+  const hasParts = parts.length + accessories.length > 0;
   const flagship = combos.find((c) => c.slug === "combo-lop-hoc-quoc-te") ?? combos[0];
   const drone = drones[0];
 
   const slides: HeroSlide[] = [
-    flagship
-      ? {
-          context: "Giải pháp trọn bộ cho một lớp học",
-          title: flagship.name,
-          subtitle: "Drone, giáo trình song ngữ và đào tạo giáo viên cho một lớp học.",
-          image: flagship.coverImageUrl,
-          actions: [
-            { label: "Xem combo", href: `/cua-hang/combo/${flagship.slug}`, variant: "secondary" },
-            { label: "Nhận báo giá", href: `/bao-gia?san-pham=${flagship.slug}` },
-          ],
-        }
-      : {
-          context: "Giải pháp trọn bộ cho một lớp học",
-          title: "Drone cho lớp học của bạn",
-          subtitle: "Thiết bị, giáo trình và đào tạo giáo viên trong một gói.",
-          actions: [
-            { label: "Xem combo", href: "/cua-hang?loai=combo", variant: "secondary" },
-            { label: "Nhận tư vấn", href: "/bao-gia" },
-          ],
-        },
+    // The combo tiles right below list every combo, so the first slide sells the offer instead of repeating one.
+    {
+      context: "Giải pháp trọn bộ cho một lớp học",
+      title: "Drone cho lớp học của bạn",
+      subtitle: "Thiết bị, giáo trình song ngữ và đào tạo giáo viên trong một gói, từ tiểu học đến đại học.",
+      image: flagship?.coverImageUrl,
+      actions: [
+        { label: "Xem các combo", href: "/cua-hang?loai=combo", variant: "secondary" },
+        { label: "Nhận báo giá", href: "/bao-gia" },
+      ],
+    },
     {
       context: "Trải nghiệm ngay",
       title: "Bay mô phỏng trên trình duyệt",
@@ -82,7 +76,11 @@ export default async function HomePage() {
           {drone ? <ProductTile product={drone} context="Drone cho học sinh" /> : null}
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
-          <LinkTile href="/cua-hang?loai=linh-kien" context="Phụ tùng thay thế" title="Linh kiện & phụ kiện" text="Motor, pin, cánh quạt, mạch bay" />
+          {hasParts ? (
+            <LinkTile href="/cua-hang?loai=linh-kien" context="Phụ tùng thay thế" title="Linh kiện & phụ kiện" text="Motor, pin, cánh quạt, mạch bay" />
+          ) : (
+            <LinkTile href="/giao-duc/workshop" context="Trải nghiệm" title="Workshop drone" text="Một buổi bay thử cho học sinh" />
+          )}
           <LinkTile href="/dao-tao/chung-chi" context="Đào tạo" title="Lộ trình chứng chỉ" text="Từ lý thuyết đến bay thực hành" tone="line" />
           <LinkTile href="/cua-hang/so-sanh" context="Thông tin sản phẩm" title="So sánh các combo" text="Chọn combo hợp với trường bạn" />
         </div>

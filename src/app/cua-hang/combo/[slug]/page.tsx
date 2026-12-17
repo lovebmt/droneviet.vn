@@ -12,7 +12,9 @@ import { Breadcrumbs } from "@/components/page/breadcrumbs";
 import { DetailSection } from "@/components/page/detail-section";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
+import { realFaq, realItems } from "@/lib/placeholder";
 import { getProduct, getSettings } from "@/lib/api/server";
+import { productDescription } from "@/lib/seo/metadata";
 import { DEPLOYMENT_STEPS } from "@/content/levels";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product || product.kind !== "combo") return { title: "Không tìm thấy combo" };
   return {
     title: product.seoTitle ?? product.name,
-    description: product.seoDescription ?? product.summary,
+    description: productDescription(product),
     alternates: { canonical: `/cua-hang/combo/${product.slug}`, languages: { en: `/en/combo/${product.slug}` } },
     openGraph: product.coverImageUrl ? { images: [product.coverImageUrl] } : undefined,
   };
@@ -85,10 +87,10 @@ export default async function ComboPage({ params }: Props) {
         </DetailSection>
       ) : null}
 
-      {product.inTheBox.length ? (
+      {realItems(product.inTheBox).length ? (
         <DetailSection id="dich-vu-kem" title="Dịch vụ đi kèm">
           <ul className="grid gap-2 sm:grid-cols-2">
-            {product.inTheBox.map((item) => <li key={item} className="rounded-xl bg-sky-50 px-4 py-3">{item}</li>)}
+            {realItems(product.inTheBox).map((item) => <li key={item} className="rounded-xl bg-sky-50 px-4 py-3">{item}</li>)}
           </ul>
         </DetailSection>
       ) : null}
@@ -109,7 +111,7 @@ export default async function ComboPage({ params }: Props) {
         <DetailSection id="thong-so" title="Thông số"><SpecTable specs={product.specs} /></DetailSection>
       ) : null}
 
-      {product.faq.length ? (
+      {realFaq(product.faq).length ? (
         <DetailSection id="hoi-dap" title="Câu hỏi thường gặp"><FaqList items={product.faq} /></DetailSection>
       ) : null}
     </>

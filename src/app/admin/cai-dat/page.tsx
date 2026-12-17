@@ -45,7 +45,7 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-light tracking-tight">Cài đặt</h1>
-      <p className="text-muted">Thay đổi hiện trên website trong vài giây, không cần deploy. Để trống thì website hiện “Đang cập nhật”.</p>
+      <p className="text-muted">Thay đổi hiện trên website trong vài giây, không cần deploy. Để trống thì website ẩn dòng đó.</p>
       <form onSubmit={saveContact}>
         <Panel title="Liên hệ">
           <div className="grid gap-4 sm:grid-cols-2">

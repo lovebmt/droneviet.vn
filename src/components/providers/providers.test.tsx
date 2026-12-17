@@ -71,22 +71,35 @@ describe("SessionProvider", () => {
     vi.unstubAllGlobals();
   });
 
-  it("session is signed-out on 401 and signed-in with the user on 200", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 401 })));
+  it("session reads /auth/session: signed-out for a guest (200, user null), signed-in with the user", async () => {
+    const guestFetch = vi.fn(async () => Response.json({ user: null }));
+    vi.stubGlobal("fetch", guestFetch);
     const first = render(<SessionProvider><SessionProbe /></SessionProvider>);
     await waitFor(() => expect(screen.getByTestId("status")).toHaveTextContent("signed-out"));
+    expect(guestFetch).toHaveBeenCalledWith("https://api.test/auth/session", expect.objectContaining({ credentials: "include" }));
     first.unmount();
 
-    const fetchMock = vi.fn(async () => Response.json({ id: "u1", email: "an@example.com", displayName: "An", roles: ["customer"] }));
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ user: { id: "u1", email: "an@example.com", displayName: "An", roles: ["customer"] } })));
     render(<SessionProvider><SessionProbe /></SessionProvider>);
     await waitFor(() => expect(screen.getByTestId("email")).toHaveTextContent("an@example.com"));
-    expect(fetchMock).toHaveBeenCalledWith("https://api.test/auth/me", expect.objectContaining({ credentials: "include" }));
+  });
+
+  it("session falls back to /auth/me when the API has no /auth/session yet", async () => {
+    const fetchMock = vi.fn(async (url: string) =>
+      String(url).endsWith("/auth/session") ? new Response("{}", { status: 404 }) : Response.json({ id: "u1", email: "an@example.com", displayName: "An", roles: ["customer"] }));
+    vi.stubGlobal("fetch", fetchMock);
+    const first = render(<SessionProvider><SessionProbe /></SessionProvider>);
+    await waitFor(() => expect(screen.getByTestId("email")).toHaveTextContent("an@example.com"));
+    first.unmount();
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 401 })));
+    render(<SessionProvider><SessionProbe /></SessionProvider>);
+    await waitFor(() => expect(screen.getByTestId("status")).toHaveTextContent("signed-out"));
   });
 
   it("logout clears the user", async () => {
     vi.stubGlobal("fetch", vi.fn(async (url: string) =>
-      String(url).endsWith("/auth/logout") ? Response.json({ ok: true }) : Response.json({ id: "u1", email: "an@example.com", displayName: null, roles: [] })));
+      String(url).endsWith("/auth/logout") ? Response.json({ ok: true }) : Response.json({ user: { id: "u1", email: "an@example.com", displayName: null, roles: [] } })));
     render(<SessionProvider><SessionProbe /></SessionProvider>);
     await waitFor(() => expect(screen.getByTestId("status")).toHaveTextContent("signed-in"));
     act(() => screen.getByText("logout").click());

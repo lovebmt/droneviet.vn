@@ -5,11 +5,11 @@ import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { LinkButton } from "@/components/ui/button";
-import { mainNav } from "./nav";
+import { mainNav, type NavItem } from "./nav";
 import { PRESS } from "./press";
 
 /** Full-screen menu below lg: Escape closes, focus moves in and is trapped, page scroll is locked. */
-export function MobileMenu({ onClose }: { onClose(): void }) {
+export function MobileMenu({ onClose, nav = mainNav }: { onClose(): void; nav?: NavItem[] }) {
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export function MobileMenu({ onClose }: { onClose(): void }) {
           Tìm sản phẩm, bài viết…
         </Link>
         <ul className="grid gap-1">
-          {mainNav.map((item) => (
+          {nav.map((item) => (
             <li key={item.href}>
               {item.children ? (
                 <p className="px-3 pb-1 pt-3 text-lg font-semibold">{item.label}</p>

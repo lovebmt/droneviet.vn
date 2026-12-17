@@ -7,6 +7,7 @@ import { LinkButton } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { WORKSHOP_INTRO } from "@/content/workshop";
 import { getCourse, getSettings, listCourses } from "@/lib/api/server";
+import { realMarkdown } from "@/lib/placeholder";
 
 export const metadata: Metadata = {
   title: "Workshop trải nghiệm drone",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default async function WorkshopPage() {
   const [workshops, settings] = await Promise.all([listCourses({ level: "workshop" }), getSettings()]);
   const workshop = workshops[0] ? await getCourse(workshops[0].slug) : null;
+  const description = realMarkdown(workshop?.descriptionMarkdown);
   const generalZalo = settings.contact.zalo ? `https://zalo.me/${settings.contact.zalo}` : null;
   const groupZalo = workshop?.zaloGroupUrl ?? null;
 
@@ -85,7 +87,7 @@ export default async function WorkshopPage() {
             </div>
           ))}
         </dl>
-        {workshop?.descriptionMarkdown ? <div className="mt-10 max-w-3xl"><Markdown source={workshop.descriptionMarkdown} /></div> : null}
+        {description ? <div className="mt-10 max-w-3xl"><Markdown source={description} /></div> : null}
       </Section>
     </>
   );

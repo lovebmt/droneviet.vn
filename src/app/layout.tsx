@@ -5,7 +5,7 @@ import { SiteJsonLd } from "@/components/seo/site-json-ld";
 import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { getSettings } from "@/lib/api/server";
+import { getSettings, listProducts } from "@/lib/api/server";
 import "./globals.css";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -28,7 +28,8 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const settings = await getSettings();
+  const [settings, parts, accessories] = await Promise.all([getSettings(), listProducts("part"), listProducts("accessory")]);
+  const hasParts = parts.length + accessories.length > 0;
   return (
     <html lang="vi" className={beVietnam.variable}>
       <head>
@@ -42,9 +43,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SiteJsonLd settings={settings} />
         <AppProviders>
           <AnnouncementBar announcement={settings.announcement} />
-          <SiteHeader />
+          <SiteHeader hasParts={hasParts} />
           <main id="noi-dung" className="flex-1">{children}</main>
-          <SiteFooter settings={settings} />
+          <SiteFooter settings={settings} hasParts={hasParts} />
         </AppProviders>
       </body>
     </html>

@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+
+// Next already adds noindex to a 404; this only replaces the homepage title it would inherit.
+export const metadata: Metadata = { title: "Không tìm thấy trang" };
 
 export default function NotFound() {
   return (

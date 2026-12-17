@@ -39,6 +39,15 @@ describe.skipIf(!integrationDatabaseUrl)("cookie sessions", () => {
     expect(await me.json()).toMatchObject({ email, displayName: "Khách Hàng", roles: ["customer"] });
   });
 
+  it("/auth/session answers 200 with the user, or null for a guest", async () => {
+    const cookie = await login();
+    expect(await (await fetch(`${ctx.baseUrl}/auth/session`, { headers: { cookie } })).json()).toMatchObject({ user: { email } });
+    const guest = await fetch(`${ctx.baseUrl}/auth/session`);
+    expect(guest.status).toBe(200);
+    expect(await guest.json()).toEqual({ user: null });
+    expect(await (await fetch(`${ctx.baseUrl}/auth/session`, { headers: { cookie: "dv_session=not-a-token" } })).json()).toEqual({ user: null });
+  });
+
   it("/auth/me without a session is 401", async () => {
     expect((await fetch(`${ctx.baseUrl}/auth/me`)).status).toBe(401);
   });

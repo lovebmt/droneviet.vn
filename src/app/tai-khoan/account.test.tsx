@@ -24,6 +24,10 @@ beforeEach(() => {
   routes = {};
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     const path = new URL(url).pathname + new URL(url).search;
+    if (path === "/auth/session") {
+      const me = routes["/auth/me"]?.();
+      return json({ user: me?.ok ? await me.json() : null });
+    }
     const hit = Object.entries(routes).find(([p]) => path === p || path.startsWith(`${p}?`));
     return hit ? hit[1]() : json({ message: "Unauthorized" }, 401);
   }));

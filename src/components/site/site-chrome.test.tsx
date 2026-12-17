@@ -120,7 +120,7 @@ describe("SiteHeader", () => {
     vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
       const path = new URL(url).pathname;
       calls.push({ path, method: init?.method ?? "GET" });
-      return path === "/auth/me" ? Response.json({ id: "u", email: "an@example.com", displayName: "Nguyễn An", roles }) : Response.json({ ok: true });
+      return path === "/auth/session" ? Response.json({ user: { id: "u", email: "an@example.com", displayName: "Nguyễn An", roles } }) : Response.json({ ok: true });
     }));
     return calls;
   }
@@ -201,10 +201,27 @@ describe("SiteHeader", () => {
 });
 
 describe("SiteFooter", () => {
-  it('footer shows Zalo contact and "Đang cập nhật" for missing fields', () => {
+  it("footer shows the owner's Zalo, phone and email by default", () => {
     render(<SiteFooter settings={DEFAULT_SETTINGS} />);
-    expect(screen.getByRole("link", { name: "Zalo 0384070636" })).toHaveAttribute("href", "https://zalo.me/0384070636");
-    expect(screen.getAllByText("Đang cập nhật").length).toBeGreaterThanOrEqual(3);
+    const links = screen.getAllByRole("link", { name: "0384070636" }).map((l) => l.getAttribute("href"));
+    expect(links).toEqual(["https://zalo.me/0384070636", "tel:0384070636"]);
+    expect(screen.getByRole("link", { name: "leducphuong.hcm@gmail.com" })).toHaveAttribute("href", "mailto:leducphuong.hcm@gmail.com");
+  });
+
+  it("footer leaves out contact rows that are not filled in", () => {
+    render(<SiteFooter settings={{ ...DEFAULT_SETTINGS, contact: { ...DEFAULT_SETTINGS.contact, phone: null, email: null } }} />);
+    expect(screen.getByRole("link", { name: "0384070636" })).toHaveAttribute("href", "https://zalo.me/0384070636");
+    expect(screen.queryByText("Đang cập nhật")).not.toBeInTheDocument();
+    expect(screen.queryByText("Điện thoại:")).not.toBeInTheDocument();
+    expect(screen.queryByText("Địa chỉ:")).not.toBeInTheDocument();
+  });
+
+  it("footer leaves out the parts link while the store has no parts", () => {
+    const { unmount } = render(<SiteFooter settings={DEFAULT_SETTINGS} hasParts={false} />);
+    expect(screen.queryByRole("link", { name: "Linh kiện & phụ kiện" })).not.toBeInTheDocument();
+    unmount();
+    render(<SiteFooter settings={DEFAULT_SETTINGS} />);
+    expect(screen.getByRole("link", { name: "Linh kiện & phụ kiện" })).toHaveAttribute("href", "/cua-hang?loai=linh-kien");
   });
 
   it("footer shows real contact details once set", () => {

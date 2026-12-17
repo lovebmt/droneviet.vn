@@ -1,5 +1,6 @@
 import { productHref } from "@/components/catalog/product-tile";
 import type { ProductDetail } from "@/lib/api/types";
+import { isPlaceholder } from "@/lib/placeholder";
 import { absolute, SITE_NAME } from "./site";
 
 export type JsonLdNode = Record<string, unknown> & { "@type": string };
@@ -11,7 +12,7 @@ export function JsonLd({ data }: { data: JsonLdNode | JsonLdNode[] }) {
 }
 
 /** Answers still marked "Đang cập nhật" are placeholders, not answers. */
-const isRealAnswer = (a: string) => a.trim() !== "" && !/^đang cập nhật/i.test(a.trim());
+const isRealAnswer = (a: string) => !isPlaceholder(a);
 
 export function productJsonLd(product: ProductDetail): JsonLdNode[] {
   const variant = product.variants[0];

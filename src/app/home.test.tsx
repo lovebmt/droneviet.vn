@@ -18,10 +18,11 @@ describe("HomePage", () => {
     api.listArticles.mockResolvedValue([article(), article({ slug: "b", title: "Giáo trình theo cấp học" })]);
   });
 
-  it("home shows the combo hero with quote action", async () => {
+  it("home hero sells the classroom offer without repeating the first combo tile", async () => {
     await renderHome();
-    expect(screen.getByRole("heading", { level: 1, name: "Combo Lớp học Quốc tế" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Nhận báo giá" })[0]).toHaveAttribute("href", "/bao-gia?san-pham=combo-lop-hoc-quoc-te");
+    expect(screen.getByRole("heading", { level: 1, name: "Drone cho lớp học của bạn" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Xem các combo" })).toHaveAttribute("href", "/cua-hang?loai=combo");
+    expect(screen.getAllByRole("link", { name: "Nhận báo giá" })[0]).toHaveAttribute("href", "/bao-gia");
   });
 
   it("home tiles link combos, parts, certificate path and comparison", async () => {
@@ -31,6 +32,13 @@ describe("HomePage", () => {
     expect(screen.getByRole("link", { name: /Lộ trình chứng chỉ/ })).toHaveAttribute("href", "/dao-tao/chung-chi");
     expect(screen.getByRole("link", { name: /So sánh các combo/ })).toHaveAttribute("href", "/cua-hang/so-sanh");
     expect(screen.getByRole("link", { name: "Bay thử" })).toHaveAttribute("href", "/bay-mo-phong");
+  });
+
+  it("home offers the workshop instead of an empty parts category", async () => {
+    api.listProducts.mockImplementation(async (kind: string) => (kind === "combo" ? [comboQuocTe] : kind === "drone" ? [card()] : []));
+    await renderHome();
+    expect(screen.queryByRole("link", { name: /Linh kiện & phụ kiện/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Workshop drone/ })).toHaveAttribute("href", "/giao-duc/workshop");
   });
 
   it("home lists the latest articles and the four levels", async () => {

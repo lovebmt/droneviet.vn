@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd, productJsonLd } from "@/lib/seo/json-ld";
-import { openGraphFor } from "@/lib/seo/metadata";
+import { openGraphFor, productDescription } from "@/lib/seo/metadata";
 import { notFound, redirect } from "next/navigation";
 import { BuyBox } from "@/components/catalog/buy-box";
 import { FaqList } from "@/components/catalog/faq-list";
@@ -12,6 +12,7 @@ import { Breadcrumbs } from "@/components/page/breadcrumbs";
 import { DetailSection } from "@/components/page/detail-section";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
+import { realFaq, realItems } from "@/lib/placeholder";
 import { getProduct } from "@/lib/api/server";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,9 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: "Không tìm thấy sản phẩm" };
   return {
     title: product.seoTitle ?? product.name,
-    description: product.seoDescription ?? product.summary,
+    description: productDescription(product),
     alternates: { canonical: productHref(product) },
-    openGraph: openGraphFor({ title: product.seoTitle ?? product.name, description: product.seoDescription ?? product.summary, path: productHref(product), images: product.coverImageUrl ? [product.coverImageUrl] : undefined }),
+    openGraph: openGraphFor({ title: product.seoTitle ?? product.name, description: productDescription(product), path: productHref(product), images: product.coverImageUrl ? [product.coverImageUrl] : undefined }),
   };
 }
 
@@ -60,10 +61,10 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </Container>
 
-      {product.inTheBox.length ? (
+      {realItems(product.inTheBox).length ? (
         <DetailSection id="trong-hop" title="Trong hộp có gì">
           <ul className="grid gap-2 sm:grid-cols-2">
-            {product.inTheBox.map((item) => <li key={item} className="rounded-xl bg-sky-50 px-4 py-3">{item}</li>)}
+            {realItems(product.inTheBox).map((item) => <li key={item} className="rounded-xl bg-sky-50 px-4 py-3">{item}</li>)}
           </ul>
         </DetailSection>
       ) : null}
@@ -72,7 +73,7 @@ export default async function ProductPage({ params }: Props) {
         <DetailSection id="thong-so" title="Thông số kỹ thuật"><SpecTable specs={product.specs} /></DetailSection>
       ) : null}
 
-      {product.faq.length ? (
+      {realFaq(product.faq).length ? (
         <DetailSection id="hoi-dap" title="Câu hỏi thường gặp"><FaqList items={product.faq} /></DetailSection>
       ) : null}
 

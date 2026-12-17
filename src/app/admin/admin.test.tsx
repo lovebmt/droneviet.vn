@@ -23,6 +23,7 @@ beforeEach(() => {
   me = null;
   fetchMock = vi.fn(async (url: string) => {
     const p = new URL(url).pathname;
+    if (p === "/auth/session") return json({ user: me ? await me.clone().json() : null });
     if (p === "/auth/me") return me ?? json({}, 401);
     if (p === "/admin/quotes") return json([{ id: "q", status: "new" }]);
     if (p === "/admin/orders") return json([]);

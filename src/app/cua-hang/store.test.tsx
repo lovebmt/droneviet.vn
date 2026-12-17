@@ -34,8 +34,17 @@ describe("store list", () => {
   it("store list filters by loai and always passes kind", async () => {
     api.listProducts.mockImplementation(async (kind: string) => (kind === "part" ? [card({ slug: "motor", name: "Motor 2205", kind: "part" })] : []));
     render(<AppProviders>{await StorePage({ searchParams: params({ loai: "linh-kien" }) })}</AppProviders>);
-    expect(api.listProducts.mock.calls.map(([kind]) => kind).sort()).toEqual(["accessory", "part"]);
+    expect(api.listProducts.mock.calls.every(([kind]) => ["combo", "drone", "education_kit", "part", "accessory"].includes(kind))).toBe(true);
     expect(screen.getByRole("link", { name: /Motor 2205/ })).toHaveAttribute("href", "/cua-hang/motor");
+    expect(screen.queryByRole("heading", { name: "Combo lớp học" })).not.toBeInTheDocument();
+  });
+
+  it("an empty group gets no section and no tab in the full store", async () => {
+    api.listProducts.mockImplementation(async (kind: string) => (kind === "combo" ? [comboQuocTe] : kind === "drone" ? [card()] : []));
+    render(<AppProviders>{await StorePage({ searchParams: params({}) })}</AppProviders>);
+    expect(screen.queryByRole("heading", { name: "Linh kiện & phụ kiện" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Linh kiện & phụ kiện" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Chưa có sản phẩm trong nhóm này")).not.toBeInTheDocument();
   });
 
   it("store list without loai shows combos, drones and parts sections", async () => {

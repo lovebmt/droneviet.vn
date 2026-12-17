@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { getProduct, listProducts } from "@/lib/api/server";
 import type { ProductDetail } from "@/lib/api/types";
 import { formatVnd } from "@/lib/format";
+import { realItems } from "@/lib/placeholder";
 
 export const metadata: Metadata = {
   title: "So sánh combo lớp học",
@@ -32,7 +33,7 @@ export default async function ComparePage() {
   const combos = (await Promise.all(cards.map((c) => getProduct(c.slug)))).filter((c): c is ProductDetail => c !== null);
 
   const rows: Array<{ label: string; cell: (c: ProductDetail) => React.ReactNode }> = [
-    { label: "Cấp học", cell: (c) => (c.levels.length ? levelLabels(c.levels) : "Đang cập nhật") },
+    { label: "Cấp học", cell: (c) => (c.levels.length ? levelLabels(c.levels) : "—") },
     { label: "Quy mô lớp", cell: sizes },
     {
       label: "Thành phần",
@@ -41,9 +42,12 @@ export default async function ComparePage() {
           <ul className="space-y-1">
             {c.comboItems.map((item) => <li key={item.product.slug}>{item.quantity} × {item.product.name}</li>)}
           </ul>
-        ) : "Đang cập nhật",
+        ) : "—",
     },
-    { label: "Dịch vụ đi kèm", cell: (c) => (c.inTheBox.length ? <ul className="space-y-1">{c.inTheBox.map((i) => <li key={i}>{i}</li>)}</ul> : "Đang cập nhật") },
+    // Shown only once some combo lists real services (seed data holds a stand-in).
+    ...(combos.some((c) => realItems(c.inTheBox).length)
+      ? [{ label: "Dịch vụ đi kèm", cell: (c: ProductDetail) => (realItems(c.inTheBox).length ? <ul className="space-y-1">{realItems(c.inTheBox).map((i) => <li key={i}>{i}</li>)}</ul> : "—") }]
+      : []),
     { label: "Giá tham khảo", cell: priceText },
   ];
 

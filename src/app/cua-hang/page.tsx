@@ -27,8 +27,10 @@ async function load(kinds: readonly ProductKind[]): Promise<Card[]> {
 export default async function StorePage({ searchParams }: { searchParams: Promise<{ loai?: string }> }) {
   const { loai } = await searchParams;
   const selected = GROUPS.find((g) => g.loai === loai);
-  const groups = selected ? [selected] : GROUPS;
-  const loaded = await Promise.all(groups.map(async (g) => ({ ...g, products: await load(g.kinds) })));
+  const all = await Promise.all(GROUPS.map(async (g) => ({ ...g, products: await load(g.kinds) })));
+  // An empty group gets no tab and no section in "Tất cả"; its own URL still answers with the empty state.
+  const tabs = all.filter((g) => g.products.length || g.loai === selected?.loai);
+  const loaded = selected ? all.filter((g) => g.loai === selected.loai) : all.filter((g) => g.products.length);
 
   return (
     <>
@@ -40,7 +42,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
       >
         <nav aria-label="Loại sản phẩm" className="flex gap-2">
           <FilterLink href="/cua-hang" active={!selected}>Tất cả</FilterLink>
-          {GROUPS.map((g) => (
+          {tabs.map((g) => (
             <FilterLink key={g.loai} href={`/cua-hang?loai=${g.loai}`} active={selected?.loai === g.loai}>{g.title}</FilterLink>
           ))}
           <FilterLink href="/cua-hang/so-sanh" active={false}>So sánh combo</FilterLink>

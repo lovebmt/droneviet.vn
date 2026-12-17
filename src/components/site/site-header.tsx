@@ -9,7 +9,7 @@ import { Container } from "@/components/ui/container";
 import { AccountMenu } from "./account-menu";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
-import { mainNav, type NavItem } from "./nav";
+import { navFor, type NavItem } from "./nav";
 import { PRESS } from "./press";
 
 const ICON = { size: 20, strokeWidth: 1.75, "aria-hidden": true } as const;
@@ -59,10 +59,11 @@ function NavMenu({ item }: { item: NavItem }) {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ hasParts = true }: { hasParts?: boolean }) {
   const { count } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const nav = navFor(hasParts);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
@@ -70,7 +71,7 @@ export function SiteHeader() {
         <Logo />
 
         <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 lg:flex">
-          {mainNav.map((item) =>
+          {nav.map((item) =>
             item.children ? (
               <NavMenu key={item.href} item={item} />
             ) : (
@@ -108,7 +109,7 @@ export function SiteHeader() {
           </button>
         </div>
       </Container>
-      {menuOpen ? <MobileMenu onClose={closeMenu} /> : null}
+      {menuOpen ? <MobileMenu nav={nav} onClose={closeMenu} /> : null}
     </header>
   );
 }

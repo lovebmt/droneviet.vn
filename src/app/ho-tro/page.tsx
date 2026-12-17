@@ -21,7 +21,7 @@ export default async function SupportPage() {
     { Icon: Phone, label: "Điện thoại", value: contact.phone, href: contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : null },
     { Icon: Mail, label: "Email", value: contact.email, href: contact.email ? `mailto:${contact.email}` : null },
     { Icon: MapPin, label: "Địa chỉ", value: contact.address, href: null },
-  ];
+  ].filter((row) => row.value);
 
   return (
     <>
@@ -41,7 +41,7 @@ export default async function SupportPage() {
                   <div>
                     <p className="text-sm text-muted">{label}</p>
                     <p className="font-semibold">
-                      {value ? (href ? <a href={href} className="hover:text-sky-ink" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{value}</a> : value) : "Đang cập nhật"}
+                      {href ? <a href={href} className="hover:text-sky-ink" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{value}</a> : value}
                     </p>
                   </div>
                 </li>

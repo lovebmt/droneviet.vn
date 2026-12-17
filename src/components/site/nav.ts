@@ -50,3 +50,20 @@ export const mainNav: NavItem[] = [
   { label: "Bay mô phỏng", href: "/bay-mo-phong", highlight: true },
   { label: "Hỗ trợ", href: "/ho-tro" },
 ];
+
+export const PARTS_HREF = "/cua-hang?loai=linh-kien";
+
+/** Main navigation without the parts link while the store has no parts (no empty category in the menu). */
+export function navFor(hasParts: boolean): NavItem[] {
+  if (hasParts) return mainNav;
+  return mainNav.map((item) =>
+    item.children
+      ? {
+          ...item,
+          children: item.children
+            .filter((child) => child.href !== PARTS_HREF)
+            .map((child) => (child.href === "/cua-hang" ? { ...child, description: "Combo lớp học và drone" } : child)),
+        }
+      : item,
+  );
+}

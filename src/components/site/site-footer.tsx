@@ -3,10 +3,11 @@ import { ChevronRight } from "lucide-react";
 import type { PublicSettings } from "@/lib/api/types";
 import { Container } from "@/components/ui/container";
 import { Logo } from "./logo";
+import { PARTS_HREF } from "./nav";
 
 const COLUMNS: Array<{ title: string; links: Array<[string, string]> }> = [
   { title: "Giáo dục", links: [["Tiểu học", "/giao-duc/tieu-hoc"], ["THCS", "/giao-duc/thcs"], ["THPT & quốc tế", "/giao-duc/thpt"], ["Đại học & R&D", "/giao-duc/dai-hoc"]] },
-  { title: "Cửa hàng", links: [["Combo lớp học", "/cua-hang?loai=combo"], ["Drone", "/cua-hang?loai=drone"], ["Linh kiện & phụ kiện", "/cua-hang?loai=linh-kien"], ["So sánh combo", "/cua-hang/so-sanh"]] },
+  { title: "Cửa hàng", links: [["Combo lớp học", "/cua-hang?loai=combo"], ["Drone", "/cua-hang?loai=drone"], ["Linh kiện & phụ kiện", PARTS_HREF], ["So sánh combo", "/cua-hang/so-sanh"]] },
   { title: "Đào tạo", links: [["Chứng chỉ, giấy phép bay", "/dao-tao/chung-chi"], ["Cấp phép bay", "/dao-tao/cap-phep"], ["Bay mô phỏng", "/bay-mo-phong"], ["Bài viết R&D", "/r-d"]] },
   { title: "Hỗ trợ", links: [["Hỗ trợ & bảo hành", "/ho-tro"], ["Theo dõi đơn hàng", "/tai-khoan/don-hang"], ["Bay an toàn & cấp phép", "/bay-an-toan"], ["Nhận báo giá", "/bao-gia"]] },
 ];
@@ -17,17 +18,20 @@ const TRIO: Array<[string, string, string]> = [
   ["Bay an toàn & cấp phép", "Quy định và thủ tục bay", "/bay-an-toan"],
 ];
 
+/** Rows the owner has not filled in yet are left out instead of saying "Đang cập nhật". */
 function ContactRow({ label, value, href }: { label: string; value: string | null; href?: string }) {
+  if (!value) return null;
   return (
     <div className="flex gap-2">
       <dt className="text-slate-400">{label}:</dt>
-      <dd>{value ? href ? <a href={href} className="text-white underline-offset-4 hover:underline">{value}</a> : value : "Đang cập nhật"}</dd>
+      <dd>{href ? <a href={href} className="text-white underline-offset-4 hover:underline">{value}</a> : value}</dd>
     </div>
   );
 }
 
-export function SiteFooter({ settings }: { settings: PublicSettings }) {
+export function SiteFooter({ settings, hasParts = true }: { settings: PublicSettings; hasParts?: boolean }) {
   const { contact } = settings;
+  const columns = hasParts ? COLUMNS : COLUMNS.map((c) => ({ ...c, links: c.links.filter(([, href]) => href !== PARTS_HREF) }));
   return (
     <footer className="mt-auto">
       <div className="border-t border-line bg-sky-50">
@@ -50,14 +54,14 @@ export function SiteFooter({ settings }: { settings: PublicSettings }) {
             <p className="mt-4 max-w-sm text-sm leading-6">Giải pháp drone trọn bộ cho giáo dục: thiết bị, giáo trình, đào tạo giáo viên và hỗ trợ suốt năm học.</p>
             <dl className="mt-6 grid gap-1.5 text-sm">
               {contact.companyName ? <div className="font-semibold text-white">{contact.companyName}</div> : null}
-              <ContactRow label="Zalo" value={contact.zalo ? `Zalo ${contact.zalo}` : null} href={contact.zalo ? `https://zalo.me/${contact.zalo}` : undefined} />
+              <ContactRow label="Zalo" value={contact.zalo} href={contact.zalo ? `https://zalo.me/${contact.zalo}` : undefined} />
               <ContactRow label="Điện thoại" value={contact.phone} href={contact.phone ? `tel:${contact.phone}` : undefined} />
               <ContactRow label="Email" value={contact.email} href={contact.email ? `mailto:${contact.email}` : undefined} />
               <ContactRow label="Địa chỉ" value={contact.address} />
             </dl>
           </div>
           <nav aria-label="Liên kết cuối trang" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {COLUMNS.map((column) => (
+            {columns.map((column) => (
               <div key={column.title}>
                 <p className="text-sm font-semibold text-white">{column.title}</p>
                 <ul className="mt-3 grid gap-2 text-sm">

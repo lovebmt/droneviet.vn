@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch } from "@/lib/api/client";
 import type { SessionUser } from "@/lib/api/types";
 
 type Status = "loading" | "signed-in" | "signed-out";
@@ -15,6 +15,19 @@ interface SessionValue {
 
 const SessionContext = createContext<SessionValue | null>(null);
 
+/**
+ * Asks the API who is signed in. /auth/session answers 200 with `user: null` for guests, so visitors'
+ * consoles stay clean; an API without that route (404, during a deploy) falls back to /auth/me.
+ */
+async function currentUser(): Promise<SessionUser | null> {
+  try {
+    return (await apiFetch<{ user: SessionUser | null }>("/auth/session")).user ?? null;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return apiFetch<SessionUser>("/auth/me");
+    throw error;
+  }
+}
+
 /** Session lives in the httpOnly dv_session cookie; this only asks the API who is signed in. */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -22,9 +35,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      const me = await apiFetch<SessionUser>("/auth/me");
+      const me = await currentUser();
       setUser(me);
-      setStatus("signed-in");
+      setStatus(me ? "signed-in" : "signed-out");
     } catch {
       setUser(null);
       setStatus("signed-out");
