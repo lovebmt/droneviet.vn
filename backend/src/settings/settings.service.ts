@@ -18,7 +18,7 @@ export interface PublicSettings {
 }
 
 /** Owner contact shown until it is changed in admin (spec §16). */
-export const DEFAULT_CONTACT: ContactSettings = { zalo: "0384070636", phone: "0384070636", email: "leducphuong.hcm@gmail.com", address: null, companyName: null };
+export const DEFAULT_CONTACT: ContactSettings = { zalo: "0384070636", phone: "0384070636", email: "phuongle@droneviet.vn", address: null, companyName: null };
 const CONTACT_FIELDS = Object.keys(DEFAULT_CONTACT) as Array<keyof ContactSettings>;
 export const SETTING_KEYS = ["contact", "announcement"] as const;
 

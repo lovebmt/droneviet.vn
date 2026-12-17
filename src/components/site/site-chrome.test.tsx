@@ -205,7 +205,7 @@ describe("SiteFooter", () => {
     render(<SiteFooter settings={DEFAULT_SETTINGS} />);
     const links = screen.getAllByRole("link", { name: "0384070636" }).map((l) => l.getAttribute("href"));
     expect(links).toEqual(["https://zalo.me/0384070636", "tel:0384070636"]);
-    expect(screen.getByRole("link", { name: "leducphuong.hcm@gmail.com" })).toHaveAttribute("href", "mailto:leducphuong.hcm@gmail.com");
+    expect(screen.getByRole("link", { name: "phuongle@droneviet.vn" })).toHaveAttribute("href", "mailto:phuongle@droneviet.vn");
   });
 
   it("footer leaves out contact rows that are not filled in", () => {

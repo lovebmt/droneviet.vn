@@ -101,6 +101,6 @@ export interface MyOrder {
 }
 
 export const DEFAULT_SETTINGS: PublicSettings = {
-  contact: { zalo: "0384070636", phone: "0384070636", email: "leducphuong.hcm@gmail.com", address: null, companyName: null },
+  contact: { zalo: "0384070636", phone: "0384070636", email: "phuongle@droneviet.vn", address: null, companyName: null },
   announcement: null,
 };
