@@ -8,12 +8,9 @@ import { getProduct, listProducts } from "@/lib/api/server";
 import type { ProductDetail } from "@/lib/api/types";
 import { formatVnd } from "@/lib/format";
 import { realItems } from "@/lib/placeholder";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "So sánh combo lớp học",
-  description: "So sánh các combo drone cho lớp học theo cấp học, thành phần và quy mô.",
-  alternates: { canonical: "/cua-hang/so-sanh" },
-};
+export const metadata: Metadata = pageMeta({ title: "So sánh combo lớp học", description: "So sánh các combo drone cho lớp học theo cấp học, thành phần và quy mô.", path: "/cua-hang/so-sanh" });
 
 function priceText(combo: ProductDetail): string {
   if (combo.sizeTiers.length) {

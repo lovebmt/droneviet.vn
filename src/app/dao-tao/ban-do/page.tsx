@@ -4,14 +4,11 @@ import { OFFICIAL_MAP } from "@/components/flight-map/map-panel";
 import { LegalPageView } from "@/components/page/legal-page";
 import { Section } from "@/components/ui/section";
 import { legalPage } from "@/content/legal";
+import { pageMeta } from "@/lib/seo/metadata";
 
 const page = legalPage("/dao-tao/ban-do");
 
-export const metadata: Metadata = {
-  title: "Bản đồ khu vực cấm bay, hạn chế bay drone",
-  description: "Bản đồ khu vực cấm bay, hạn chế bay drone của Bộ Quốc phòng, nhúng trực tiếp để tra cứu trước khi bay.",
-  alternates: { canonical: page.href },
-};
+export const metadata: Metadata = pageMeta({ title: "Bản đồ khu vực cấm bay, hạn chế bay drone", description: "Bản đồ khu vực cấm bay, hạn chế bay drone của Bộ Quốc phòng, nhúng trực tiếp để tra cứu trước khi bay.", path: page.href });
 
 export default async function FlightMapPage() {
   return LegalPageView({

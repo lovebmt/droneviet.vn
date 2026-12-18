@@ -7,17 +7,21 @@ import { productHref } from "@/components/catalog/product-tile";
 import { EnShell } from "@/components/page/en-shell";
 import { Container } from "@/components/ui/container";
 import { getProduct } from "@/lib/api/server";
+import { pageMeta } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct((await params).slug);
   if (!product || product.kind !== "combo") return { title: "Not found" };
-  return {
+  return pageMeta({
     title: product.nameEn ?? product.name,
     description: product.summaryEn ?? product.summary,
-    alternates: { canonical: `/en/combo/${product.slug}`, languages: { vi: `/cua-hang/combo/${product.slug}` } },
-  };
+    path: `/en/combo/${product.slug}`,
+    lang: "en",
+    translation: `/cua-hang/combo/${product.slug}`,
+    images: product.coverImageUrl ? [product.coverImageUrl] : undefined,
+  });
 }
 
 export default async function EnComboPage({ params }: Props) {

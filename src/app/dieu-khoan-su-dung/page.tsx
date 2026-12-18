@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, LegalSection, ZaloContactLink } from "@/components/legal/legal-page";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Điều khoản sử dụng",
-  description:
-    "Điều khoản sử dụng website và cửa hàng Drone Việt: tài khoản, đặt hàng, thanh toán, giao hàng, sử dụng drone an toàn và hợp pháp.",
-  alternates: { canonical: "https://www.droneviet.vn/dieu-khoan-su-dung" },
-};
+export const metadata: Metadata = pageMeta({ title: "Điều khoản sử dụng", description: "Điều khoản sử dụng website và cửa hàng Drone Việt: tài khoản, đặt hàng, thanh toán, giao hàng, sử dụng drone an toàn và hợp pháp.", path: "/dieu-khoan-su-dung" });
 
 export default function TermsPage() {
   return (

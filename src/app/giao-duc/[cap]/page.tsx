@@ -11,6 +11,7 @@ import { Section } from "@/components/ui/section";
 import { findLevel, LEVELS } from "@/content/levels";
 import { listProducts } from "@/lib/api/server";
 import type { ProductCard as Card, ProductKind } from "@/lib/api/types";
+import { pageMeta } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ cap: string }> };
 
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const level = findLevel((await params).cap);
   if (!level) return { title: "Không tìm thấy" };
-  return { title: `Drone cho ${level.name}`, description: level.lead, alternates: { canonical: `/giao-duc/${level.slug}` } };
+  return pageMeta({ title: `Drone cho ${level.name}`, description: level.lead, path: `/giao-duc/${level.slug}` });
 }
 
 async function byLevel(kind: ProductKind, levels: string[]): Promise<Card[]> {

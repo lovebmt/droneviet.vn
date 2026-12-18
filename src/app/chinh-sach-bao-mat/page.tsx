@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection, ZaloContactLink } from "@/components/legal/legal-page";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Chính sách bảo mật",
-  description:
-    "Drone Việt thu thập, sử dụng, chia sẻ và bảo vệ dữ liệu cá nhân như thế nào khi bạn đặt hàng, yêu cầu báo giá hoặc đăng nhập bằng email, Google, Zalo.",
-  alternates: { canonical: "https://www.droneviet.vn/chinh-sach-bao-mat" },
-};
+export const metadata: Metadata = pageMeta({ title: "Chính sách bảo mật", description: "Drone Việt thu thập, sử dụng, chia sẻ và bảo vệ dữ liệu cá nhân như thế nào khi bạn đặt hàng, yêu cầu báo giá hoặc đăng nhập bằng email, Google, Zalo.", path: "/chinh-sach-bao-mat" });
 
 export default function PrivacyPolicyPage() {
   return (

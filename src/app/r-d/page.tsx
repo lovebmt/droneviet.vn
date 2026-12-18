@@ -6,12 +6,9 @@ import { EmptyState } from "@/components/page/empty-state";
 import { PageHeader } from "@/components/page/page-header";
 import { Container } from "@/components/ui/container";
 import { listArticles } from "@/lib/api/server";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "R&D",
-  description: "Hướng dẫn lắp ráp, nghiên cứu và kinh nghiệm dạy drone từ đội ngũ Drone Việt.",
-  alternates: { canonical: "/r-d" },
-};
+export const metadata: Metadata = pageMeta({ title: "R&D: kiến thức drone cho giáo viên và học sinh", description: "Hướng dẫn lắp ráp, nghiên cứu và kinh nghiệm dạy drone từ đội ngũ Drone Việt.", path: "/r-d" });
 
 const label = tagLabel;
 

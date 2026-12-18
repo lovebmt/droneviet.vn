@@ -3,12 +3,9 @@ import { Gamepad2, Keyboard, Smartphone } from "lucide-react";
 import { SimLauncher } from "@/components/sim/sim-launcher";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Bay mô phỏng",
-  description: "Tập lái drone ngay trên trình duyệt: cất cánh, hạ cánh, bay qua vòng và bay số 8. Dùng bàn phím, tay cầm hoặc màn hình cảm ứng.",
-  alternates: { canonical: "/bay-mo-phong" },
-};
+export const metadata: Metadata = pageMeta({ title: "Bay mô phỏng", description: "Tập lái drone ngay trên trình duyệt: cất cánh, hạ cánh, bay qua vòng và bay số 8. Dùng bàn phím, tay cầm hoặc màn hình cảm ứng.", path: "/bay-mo-phong" });
 
 const CONTROLS = [
   { Icon: Keyboard, title: "Bàn phím", rows: ["W / S: bay lên, hạ xuống (thả phím để giữ độ cao)", "A / D: xoay trái, phải", "Mũi tên: tiến, lùi, nghiêng trái, phải", "Shift: bay nhanh, V: đổi góc camera", "M: đổi chế độ Angle / Acro, P: tạm dừng"] },

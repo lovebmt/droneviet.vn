@@ -11,14 +11,16 @@ import { DeploymentSteps } from "@/components/education/deployment-steps";
 import { LevelGrid } from "@/components/education/level-grid";
 import { listArticles, listProducts } from "@/lib/api/server";
 import { formatDate } from "@/lib/format";
+import { pageMeta } from "@/lib/seo/metadata";
 
 // The homepage is also served (not redirected) on apex droneviet.vn for Zalo verification;
 // the canonical keeps www as the indexed copy.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: { absolute: "Drone Việt | Giải pháp drone trọn bộ cho lớp học" },
   description: "Combo drone cho lớp học, drone và linh kiện, đào tạo và chứng chỉ, bay mô phỏng trên trình duyệt.",
-  alternates: { canonical: "https://www.droneviet.vn/" },
-};
+  path: "/",
+  translation: "/en",
+});
 
 export default async function HomePage() {
   const [combos, drones, articles, parts, accessories] = await Promise.all([

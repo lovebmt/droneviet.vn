@@ -5,14 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/ui/section";
 import { legalPage } from "@/content/legal";
 import { CERTIFICATE_STEPS } from "@/content/training";
+import { pageMeta } from "@/lib/seo/metadata";
 
 const page = legalPage("/dao-tao/chung-chi");
 
-export const metadata: Metadata = {
-  title: "Chứng chỉ, giấy phép điều khiển drone",
-  description: "Lộ trình lấy giấy phép điều khiển drone Hạng A, Hạng B theo Nghị định 288/2025/NĐ-CP: ai cần, học ở đâu, ai cấp, hiệu lực bao lâu.",
-  alternates: { canonical: page.href },
-};
+export const metadata: Metadata = pageMeta({ title: "Chứng chỉ, giấy phép điều khiển drone", description: "Lộ trình lấy giấy phép điều khiển drone Hạng A, Hạng B theo Nghị định 288/2025/NĐ-CP: ai cần, học ở đâu, ai cấp, hiệu lực bao lâu.", path: page.href });
 
 export default async function CertificatePage() {
   return LegalPageView({

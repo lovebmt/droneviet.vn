@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { openGraphFor } from "@/lib/seo/metadata";
+import { articleTitle, pageMeta } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { FileDown } from "lucide-react";
 import { ProductCard } from "@/components/catalog/product-card";
@@ -17,19 +17,14 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = await getArticle((await params).slug);
   if (!article) return { title: "Không tìm thấy bài viết" };
-  return {
-    title: article.seoTitle ?? article.title,
+  return pageMeta({
+    title: articleTitle(article.seoTitle ?? article.title),
     description: article.seoDescription ?? article.summary ?? undefined,
-    alternates: { canonical: `/r-d/${article.slug}` },
-    openGraph: openGraphFor({
-      title: article.seoTitle ?? article.title,
-      description: article.seoDescription ?? article.summary ?? undefined,
-      path: `/r-d/${article.slug}`,
-      images: article.coverImageUrl ? [article.coverImageUrl] : undefined,
-      type: "article",
-      publishedTime: article.publishedAt ?? undefined,
-    }),
-  };
+    path: `/r-d/${article.slug}`,
+    images: article.coverImageUrl ? [article.coverImageUrl] : undefined,
+    type: "article",
+    publishedTime: article.publishedAt ?? undefined,
+  });
 }
 
 export default async function ArticlePage({ params }: Props) {

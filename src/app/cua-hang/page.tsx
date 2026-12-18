@@ -6,12 +6,9 @@ import { PageHeader } from "@/components/page/page-header";
 import { Container } from "@/components/ui/container";
 import { listProducts } from "@/lib/api/server";
 import type { ProductCard as Card, ProductKind } from "@/lib/api/types";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Cửa hàng",
-  description: "Combo lớp học, drone và linh kiện cho giáo dục STEM. Mua lẻ online hoặc nhận báo giá trọn bộ cho trường.",
-  alternates: { canonical: "/cua-hang" },
-};
+export const metadata: Metadata = pageMeta({ title: "Cửa hàng drone giáo dục và combo lớp học", description: "Combo lớp học, drone và linh kiện cho giáo dục STEM. Mua lẻ online hoặc nhận báo giá trọn bộ cho trường.", path: "/cua-hang" });
 
 const GROUPS = [
   { loai: "combo", title: "Combo lớp học", lead: "Trọn bộ cho một lớp, báo giá theo số học sinh.", kinds: ["combo"] },

@@ -8,12 +8,9 @@ import { Section } from "@/components/ui/section";
 import { WORKSHOP_INTRO } from "@/content/workshop";
 import { getCourse, getSettings, listCourses } from "@/lib/api/server";
 import { realMarkdown } from "@/lib/placeholder";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Workshop trải nghiệm drone",
-  description: "Buổi trải nghiệm drone cho học sinh: bay thử an toàn, lắp ráp, lập trình nhiệm vụ bay. Tổ chức tại trường hoặc tại Drone Việt.",
-  alternates: { canonical: "/giao-duc/workshop" },
-};
+export const metadata: Metadata = pageMeta({ title: "Workshop trải nghiệm drone", description: "Buổi trải nghiệm drone cho học sinh: bay thử an toàn, lắp ráp, lập trình nhiệm vụ bay. Tổ chức tại trường hoặc tại Drone Việt.", path: "/giao-duc/workshop" });
 
 /** Workshops are courses with level "workshop": sessions, seats and the enroll form come from the course API. */
 export default async function WorkshopPage() {

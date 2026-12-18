@@ -6,12 +6,9 @@ import { LinkButton } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { LEGAL_PAGES } from "@/content/legal";
 import { SAFETY_RULES } from "@/content/safety";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Bay an toàn & cấp phép",
-  description: "Nguyên tắc bay drone an toàn cho lớp học và người mới bắt đầu, cùng thông tin cấp phép bay.",
-  alternates: { canonical: "/bay-an-toan" },
-};
+export const metadata: Metadata = pageMeta({ title: "Bay an toàn & cấp phép", description: "Nguyên tắc bay drone an toàn cho lớp học và người mới bắt đầu, cùng thông tin cấp phép bay.", path: "/bay-an-toan" });
 
 export default function SafetyPage() {
   return (

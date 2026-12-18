@@ -7,12 +7,15 @@ import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { EN_LEVELS, EN_OFFER } from "@/content/en";
 import { listProducts } from "@/lib/api/server";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Drone education for schools",
   description: "Complete drone classroom kits, bilingual curriculum and teacher training for Vietnamese and international schools.",
-  alternates: { canonical: "/en", languages: { vi: "/" } },
-};
+  path: "/en",
+  lang: "en",
+  translation: "/",
+});
 
 export default async function EnHomePage() {
   const combos = await listProducts("combo");

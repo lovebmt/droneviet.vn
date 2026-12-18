@@ -7,12 +7,9 @@ import { PageHeader } from "@/components/page/page-header";
 import { Section } from "@/components/ui/section";
 import { SUPPORT_FAQ } from "@/content/support";
 import { getSettings } from "@/lib/api/server";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Hỗ trợ & bảo hành",
-  description: "Liên hệ Drone Việt, tra cứu đơn hàng và câu hỏi thường gặp về giao hàng, đổi trả, bảo hành.",
-  alternates: { canonical: "/ho-tro" },
-};
+export const metadata: Metadata = pageMeta({ title: "Hỗ trợ & bảo hành", description: "Liên hệ Drone Việt, tra cứu đơn hàng và câu hỏi thường gặp về giao hàng, đổi trả, bảo hành.", path: "/ho-tro" });
 
 export default async function SupportPage() {
   const { contact } = await getSettings();

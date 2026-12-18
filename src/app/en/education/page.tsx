@@ -6,12 +6,9 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { EN_LEVELS, EN_OFFER, EN_STEPS } from "@/content/en";
 import { INTERNATIONAL } from "@/content/education";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Drone programme for schools",
-  description: "Equipment, bilingual curriculum, teacher training and year-round support for drone classes.",
-  alternates: { canonical: "/en/education" },
-};
+export const metadata: Metadata = pageMeta({ title: "Drone programme for schools", description: "Equipment, bilingual curriculum, teacher training and year-round support for drone classes.", path: "/en/education", lang: "en" });
 
 export default function EnEducationPage() {
   return (

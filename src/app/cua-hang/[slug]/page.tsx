@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd, productJsonLd } from "@/lib/seo/json-ld";
-import { openGraphFor, productDescription } from "@/lib/seo/metadata";
+import { pageMeta, productDescription } from "@/lib/seo/metadata";
 import { notFound, redirect } from "next/navigation";
 import { BuyBox } from "@/components/catalog/buy-box";
 import { FaqList } from "@/components/catalog/faq-list";
@@ -21,12 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) return { title: "Không tìm thấy sản phẩm" };
-  return {
+  return pageMeta({
     title: product.seoTitle ?? product.name,
     description: productDescription(product),
-    alternates: { canonical: productHref(product) },
-    openGraph: openGraphFor({ title: product.seoTitle ?? product.name, description: productDescription(product), path: productHref(product), images: product.coverImageUrl ? [product.coverImageUrl] : undefined }),
-  };
+    path: productHref(product),
+    images: product.coverImageUrl ? [product.coverImageUrl] : undefined,
+  });
 }
 
 export default async function ProductPage({ params }: Props) {

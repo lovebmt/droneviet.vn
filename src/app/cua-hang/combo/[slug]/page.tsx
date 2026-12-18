@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { realFaq, realItems } from "@/lib/placeholder";
 import { getProduct, getSettings } from "@/lib/api/server";
-import { productDescription } from "@/lib/seo/metadata";
+import { productDescription, pageMeta } from "@/lib/seo/metadata";
 import { DEPLOYMENT_STEPS } from "@/content/levels";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,12 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product || product.kind !== "combo") return { title: "Không tìm thấy combo" };
-  return {
+  return pageMeta({
     title: product.seoTitle ?? product.name,
     description: productDescription(product),
-    alternates: { canonical: `/cua-hang/combo/${product.slug}`, languages: { en: `/en/combo/${product.slug}` } },
-    openGraph: product.coverImageUrl ? { images: [product.coverImageUrl] } : undefined,
-  };
+    path: `/cua-hang/combo/${product.slug}`,
+    translation: `/en/combo/${product.slug}`,
+    images: product.coverImageUrl ? [product.coverImageUrl] : undefined,
+  });
 }
 
 export default async function ComboPage({ params }: Props) {

@@ -4,18 +4,44 @@ import { formatVnd } from "@/lib/format";
 import { absolute, SITE_NAME } from "./site";
 
 type OpenGraph = NonNullable<Metadata["openGraph"]>;
+type Lang = "vi" | "en";
+type Title = string | { absolute: string };
+
+/** Google shows about 60 characters of a title; past that the " | Drone Việt" suffix only gets cut. */
+const TITLE_MAX = 60;
+const SUFFIX = ` | ${SITE_NAME}`;
+
+/** An article's <title>: the headline with the site name, or the headline alone when that would be too long. */
+export function articleTitle(headline: string): Title {
+  return headline.length + SUFFIX.length > TITLE_MAX ? { absolute: headline } : headline;
+}
+
+/**
+ * Metadata for a public page: title, description, an absolute canonical, hreflang when the page
+ * has a translation, and Open Graph on the same address (og:url).
+ */
+export function pageMeta({ title, description, path, lang = "vi", translation, images, type, publishedTime }: { title: Title; description?: string; path: string; lang?: Lang; translation?: string; images?: string[]; type?: "website" | "article"; publishedTime?: string }): Metadata {
+  const vi = lang === "vi" ? path : translation;
+  const languages = translation && vi ? { vi: absolute(vi), en: absolute(lang === "en" ? path : translation), "x-default": absolute(vi) } : undefined;
+  return {
+    title,
+    ...(description ? { description } : {}),
+    alternates: { canonical: absolute(path), ...(languages ? { languages } : {}) },
+    openGraph: openGraphFor({ title: typeof title === "string" ? title : title.absolute, description, path, images, type, publishedTime, lang }),
+  };
+}
 
 /**
  * Open Graph for a page that sets its own (Next replaces the layout's openGraph rather than merging),
  * so it keeps the site name, locale and an absolute URL.
  */
-export function openGraphFor({ title, description, path, images, type = "website", publishedTime }: { title: string; description?: string; path: string; images?: string[]; type?: "website" | "article"; publishedTime?: string }): OpenGraph {
+export function openGraphFor({ title, description, path, images, type = "website", publishedTime, lang = "vi" }: { title: string; description?: string; path: string; images?: string[]; type?: "website" | "article"; publishedTime?: string; lang?: Lang }): OpenGraph {
   return {
     title,
     ...(description ? { description } : {}),
     url: absolute(path),
     siteName: SITE_NAME,
-    locale: "vi_VN",
+    locale: lang === "en" ? "en_US" : "vi_VN",
     type,
     ...(images?.length ? { images } : {}),
     ...(type === "article" && publishedTime ? { publishedTime } : {}),

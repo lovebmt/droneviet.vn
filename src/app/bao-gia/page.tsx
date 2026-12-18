@@ -5,12 +5,9 @@ import { QuoteForm } from "@/components/forms/quote-form";
 import { PageHeader } from "@/components/page/page-header";
 import { Container } from "@/components/ui/container";
 import { getProduct, getSettings } from "@/lib/api/server";
+import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Nhận tư vấn & báo giá",
-  description: "Gửi nhu cầu của trường để nhận tư vấn và báo giá combo drone cho lớp học.",
-  alternates: { canonical: "/bao-gia" },
-};
+export const metadata: Metadata = pageMeta({ title: "Nhận tư vấn & báo giá", description: "Gửi nhu cầu của trường để nhận tư vấn và báo giá combo drone cho lớp học.", path: "/bao-gia" });
 
 type Search = { "san-pham"?: string; "hoc-sinh"?: string };
 
