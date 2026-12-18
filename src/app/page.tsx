@@ -46,12 +46,6 @@ export default async function HomePage() {
         { label: "Nhận báo giá", href: "/bao-gia" },
       ],
     },
-    {
-      context: "Trải nghiệm ngay",
-      title: "Bay mô phỏng trên trình duyệt",
-      subtitle: "Tập cất cánh, hạ cánh và bay qua vòng. Không cần cài đặt.",
-      actions: [{ label: "Bay thử ngay", href: "/bay-mo-phong", variant: "sun" }],
-    },
     ...(drone
       ? [{
           context: "Drone cho học sinh",
