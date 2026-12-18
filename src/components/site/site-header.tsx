@@ -34,27 +34,26 @@ function NavMenu({ item }: { item: NavItem }) {
         type="button"
         aria-haspopup="true"
         aria-expanded={open}
-        aria-controls={open ? id : undefined}
+        aria-controls={id}
         onClick={() => setOpen(true)}
         className={`flex items-center gap-1 rounded-full px-3 py-2 text-[15px] font-medium text-ink hover:bg-sky-50 ${open ? "bg-sky-50" : ""} ${PRESS.item}`}
       >
         {item.label}
         <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open ? (
-        <div id={id} className="absolute left-0 top-full z-50 w-[520px] pt-2">
-          <ul className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-white p-3 shadow-lg">
-            {item.children!.map((child) => (
-              <li key={`${child.href}-${child.label}`}>
-                <Link href={child.href} onClick={close} className={`block rounded-xl p-3 hover:bg-sky-50 ${PRESS.child}`}>
-                  <span className="block text-[15px] font-semibold">{child.label}</span>
-                  {child.description ? <span className="mt-0.5 block text-sm text-muted">{child.description}</span> : null}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      {/* Always rendered (hidden while closed) so the sub-links are in the HTML that search engines read. */}
+      <div id={id} hidden={!open} className="absolute left-0 top-full z-50 w-[520px] pt-2">
+        <ul className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-white p-3 shadow-lg">
+          {item.children!.map((child) => (
+            <li key={`${child.href}-${child.label}`}>
+              <Link href={child.href} onClick={close} className={`block rounded-xl p-3 hover:bg-sky-50 ${PRESS.child}`}>
+                <span className="block text-[15px] font-semibold">{child.label}</span>
+                {child.description ? <span className="mt-0.5 block text-sm text-muted">{child.description}</span> : null}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

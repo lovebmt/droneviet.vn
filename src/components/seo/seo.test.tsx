@@ -17,6 +17,10 @@ describe("structured data and sharing", () => {
     const site = graph["@graph"].find((n: { "@type": string }) => n["@type"] === "WebSite");
     expect(org).toMatchObject({ name: "Drone Việt", url: "https://www.droneviet.vn", logo: "https://www.droneviet.vn/icon.png", email: "lienhe@droneviet.vn" });
     expect(org.sameAs).toContain(`https://zalo.me/${DEFAULT_SETTINGS.contact.zalo}`);
+    expect(org.sameAs).toContain("https://maps.google.com/?cid=25266964215995467");
+    // Google rewrote "droneviet" to another brand: the alternate names tell it this is the site's name.
+    expect(org.alternateName).toEqual(expect.arrayContaining(["DroneViet", "droneviet.vn"]));
+    expect(site.alternateName).toEqual(expect.arrayContaining(["DroneViet", "droneviet.vn"]));
     expect(site.potentialAction).toMatchObject({ "@type": "SearchAction", target: "https://www.droneviet.vn/tim-kiem?q={search_term_string}" });
   });
 

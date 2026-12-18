@@ -57,6 +57,16 @@ describe("SiteHeader", () => {
     expect(within(nav).queryByRole("link", { name: /Workshop trải nghiệm/ })).not.toBeInTheDocument();
   });
 
+  it("closed sub-menus still put their links in the HTML so search engines can follow them", () => {
+    signedOut();
+    const { container } = render(<AppProviders><SiteHeader /></AppProviders>);
+    const nav = screen.getByRole("navigation", { name: "Điều hướng chính" });
+    for (const href of ["/giao-duc/tieu-hoc", "/giao-duc/workshop", "/cua-hang", "/cua-hang/so-sanh", "/dao-tao/cap-phep", "/dao-tao/quy-dinh"]) {
+      expect(container.querySelector(`nav a[href="${href}"]`)).not.toBeNull();
+    }
+    expect(within(nav).queryByRole("link", { name: /Workshop trải nghiệm/ })).not.toBeInTheDocument(); // hidden until opened
+  });
+
   it("a sub-menu opens from the keyboard and closes on Escape or after choosing an item", () => {
     signedOut();
     render(<AppProviders><SiteHeader /></AppProviders>);
@@ -201,6 +211,14 @@ describe("SiteHeader", () => {
 });
 
 describe("SiteFooter", () => {
+  it("links every main section, including the store itself, for search engines and visitors", () => {
+    render(<SiteFooter settings={DEFAULT_SETTINGS} />);
+    const nav = screen.getByRole("navigation", { name: "Liên kết cuối trang" });
+    for (const [name, href] of [["Tất cả sản phẩm", "/cua-hang"], ["Workshop trải nghiệm", "/giao-duc/workshop"], ["Quy định pháp lý", "/dao-tao/quy-dinh"]]) {
+      expect(within(nav).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+  });
+
   it("footer shows the owner's Zalo, phone and email by default", () => {
     render(<SiteFooter settings={DEFAULT_SETTINGS} />);
     const links = screen.getAllByRole("link", { name: "0384070636" }).map((l) => l.getAttribute("href"));
