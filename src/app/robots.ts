@@ -4,16 +4,16 @@ import type { MetadataRoute } from "next";
 const PRIVATE = ["/admin", "/tai-khoan", "/gio-hang", "/thanh-toan", "/api/"];
 
 /**
- * AI assistants that fetch pages to answer or cite in search results: welcome, so Drone Việt
- * shows up (with a link) when people ask ChatGPT, Claude or Perplexity.
+ * AI assistants that fetch pages to answer or cite: welcome, so Drone Việt shows up (with a link)
+ * when people ask ChatGPT, Gemini, Claude or Perplexity (owner's choice, 2026-12-18).
+ * Google-Extended is not a crawler: it decides whether pages Googlebot already fetched may ground
+ * answers in the Gemini app (and train Gemini; Google offers no way to allow one without the other).
+ * GPTBot feeds the models behind ChatGPT, so they know Drone Việt without a live search.
  */
-const AI_SEARCH_AND_ANSWER = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"];
+const AI_SEARCH_AND_ANSWER = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Google-Extended", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"];
 
-/**
- * Crawlers that collect pages to train AI models: kept out (owner's choice, 2026-11-24).
- * Google-Extended only controls Gemini training; Google Search and AI Overviews use Googlebot.
- */
-const AI_TRAINING = ["GPTBot", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "Meta-ExternalAgent", "Bytespider", "cohere-training-data-crawler"];
+/** Other crawlers that only collect pages to train AI models: kept out (owner's choice, 2026-11-24). */
+const AI_TRAINING = ["ClaudeBot", "anthropic-ai", "CCBot", "Applebot-Extended", "Meta-ExternalAgent", "Bytespider", "cohere-training-data-crawler"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

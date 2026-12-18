@@ -72,16 +72,16 @@ describe("SEO", () => {
     expect(robots()).toMatchObject({ sitemap: "https://www.droneviet.vn/sitemap.xml" });
   });
 
-  it("robots lets AI search and answer bots in but keeps AI training crawlers out", () => {
+  it("robots lets ChatGPT and Gemini in and keeps the other AI training crawlers out", () => {
     const rules = [robots().rules].flat();
     const forAgent = (agent: string) => rules.find((r) => [r.userAgent].flat().includes(agent));
-    for (const bot of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"]) {
+    for (const bot of ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Google-Extended", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"]) {
       const rule = forAgent(bot);
       expect(rule, bot).toBeDefined();
       expect([rule!.allow].flat()).toContain("/");
       expect([rule!.disallow].flat()).toContain("/admin");
     }
-    for (const bot of ["GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Applebot-Extended", "Meta-ExternalAgent", "Bytespider"]) {
+    for (const bot of ["ClaudeBot", "CCBot", "Applebot-Extended", "Meta-ExternalAgent", "Bytespider"]) {
       expect([forAgent(bot)?.disallow].flat(), bot).toContain("/");
     }
     const everyone = forAgent("*")!;
