@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { SiteJsonLd } from "@/components/seo/site-json-ld";
 import { AnnouncementBar } from "@/components/site/announcement-bar";
+import { ContactDock } from "@/components/site/contact-dock";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { getSettings, listProducts } from "@/lib/api/server";
@@ -46,6 +47,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <SiteHeader hasParts={hasParts} />
           <main id="noi-dung" className="flex-1">{children}</main>
           <SiteFooter settings={settings} hasParts={hasParts} />
+          <ContactDock contact={settings.contact} />
         </AppProviders>
       </body>
     </html>
