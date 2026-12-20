@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { PublicSettings } from "@/lib/api/types";
 import { Container } from "@/components/ui/container";
+import { SHOPEE_URL } from "@/lib/seo/site";
 import { Logo } from "./logo";
 import { PARTS_HREF } from "./nav";
 
@@ -21,10 +22,11 @@ const TRIO: Array<[string, string, string]> = [
 /** Rows the owner has not filled in yet are left out instead of saying "Đang cập nhật". */
 function ContactRow({ label, value, href }: { label: string; value: string | null; href?: string }) {
   if (!value) return null;
+  const external = href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <div className="flex gap-2">
       <dt className="text-slate-400">{label}:</dt>
-      <dd>{href ? <a href={href} className="text-white underline-offset-4 hover:underline">{value}</a> : value}</dd>
+      <dd>{href ? <a href={href} className="text-white underline-offset-4 hover:underline" {...external}>{value}</a> : value}</dd>
     </div>
   );
 }
@@ -58,6 +60,7 @@ export function SiteFooter({ settings, hasParts = true }: { settings: PublicSett
               <ContactRow label="Điện thoại" value={contact.phone} href={contact.phone ? `tel:${contact.phone}` : undefined} />
               <ContactRow label="Email" value={contact.email} href={contact.email ? `mailto:${contact.email}` : undefined} />
               <ContactRow label="Địa chỉ" value={contact.address} />
+              <ContactRow label="Shopee" value="shopee.vn/droneviet.vn" href={SHOPEE_URL} />
             </dl>
           </div>
           <nav aria-label="Liên kết cuối trang" className="grid grid-cols-2 gap-8 sm:grid-cols-4">

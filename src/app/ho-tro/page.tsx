@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, ShieldCheck, ShoppingBag } from "lucide-react";
 import { FaqList } from "@/components/catalog/faq-list";
 import { OrderLookup } from "@/components/forms/order-lookup";
 import { PageHeader } from "@/components/page/page-header";
@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/section";
 import { SUPPORT_FAQ } from "@/content/support";
 import { getSettings } from "@/lib/api/server";
 import { pageMeta } from "@/lib/seo/metadata";
+import { SHOPEE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMeta({ title: "Hỗ trợ & bảo hành", description: "Liên hệ Drone Việt, tra cứu đơn hàng và câu hỏi thường gặp về giao hàng, đổi trả, bảo hành.", path: "/ho-tro" });
 
@@ -18,6 +19,7 @@ export default async function SupportPage() {
     { Icon: Phone, label: "Điện thoại", value: contact.phone, href: contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : null },
     { Icon: Mail, label: "Email", value: contact.email, href: contact.email ? `mailto:${contact.email}` : null },
     { Icon: MapPin, label: "Địa chỉ", value: contact.address, href: null },
+    { Icon: ShoppingBag, label: "Shopee", value: "shopee.vn/droneviet.vn", href: SHOPEE_URL },
   ].filter((row) => row.value);
 
   return (
