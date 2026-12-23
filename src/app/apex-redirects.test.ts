@@ -31,6 +31,12 @@ describe("apex droneviet.vn routing", () => {
       ["/tin-tuc", "/r-d"],
       ["/tin-tuc/:slug", "/r-d/:slug"],
       ["/theo-doi-don", "/tai-khoan/don-hang"],
+      // v1 URLs Search Console reported as 404
+      ["/dao-tao-chung-chi/dao-tao-an-toan-bay", "/bay-an-toan"],
+      ["/dao-tao-chung-chi/:slug", "/dao-tao/chung-chi"],
+      ["/drone-giao-duc/cap-3", "/giao-duc/thpt"],
+      ["/en/curriculum", "/en/education"],
+      ["/en/products/:slug", "/cua-hang/:slug"],
     ];
     for (const [source, destination] of expected) {
       expect(redirects).toContainEqual({ source, destination, permanent: true });

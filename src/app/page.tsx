@@ -16,8 +16,8 @@ import { pageMeta } from "@/lib/seo/metadata";
 // The homepage is also served (not redirected) on apex droneviet.vn for Zalo verification;
 // the canonical keeps www as the indexed copy.
 export const metadata: Metadata = pageMeta({
-  title: { absolute: "Drone Việt | Giải pháp drone trọn bộ cho lớp học" },
-  description: "Combo drone cho lớp học, drone và linh kiện, đào tạo và chứng chỉ, bay mô phỏng trên trình duyệt.",
+  title: { absolute: "Drone Việt | Drone STEM và lập trình drone cho trường học" },
+  description: "Drone STEM cho trường học: combo drone cho lớp học, giáo trình lập trình drone theo cấp học, đào tạo giáo viên, workshop và bay mô phỏng miễn phí trên trình duyệt.",
   path: "/",
   translation: "/en",
 });
@@ -37,7 +37,7 @@ export default async function HomePage() {
   const slides: HeroSlide[] = [
     // The combo tiles right below list every combo, so the first slide sells the offer instead of repeating one.
     {
-      context: "Giải pháp trọn bộ cho một lớp học",
+      context: "Drone STEM và lập trình drone cho trường học",
       title: "Drone cho lớp học của bạn",
       subtitle: "Thiết bị, giáo trình song ngữ và đào tạo giáo viên trong một gói, từ tiểu học đến đại học.",
       image: flagship?.coverImageUrl,

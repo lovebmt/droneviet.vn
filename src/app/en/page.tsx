@@ -10,8 +10,8 @@ import { listProducts } from "@/lib/api/server";
 import { pageMeta } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMeta({
-  title: "Drone education for schools",
-  description: "Complete drone classroom kits, bilingual curriculum and teacher training for Vietnamese and international schools.",
+  title: "Drone classes and STEM drone kits for schools",
+  description: "Drone flying and coding classes for schools in Vietnam: complete classroom drone kits, bilingual curriculum and teacher training, from Ho Chi Minh City.",
   path: "/en",
   lang: "en",
   translation: "/",

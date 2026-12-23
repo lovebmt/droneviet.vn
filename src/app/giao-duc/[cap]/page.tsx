@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const level = findLevel((await params).cap);
   if (!level) return { title: "Không tìm thấy" };
-  return pageMeta({ title: `Drone cho ${level.name}`, description: level.lead, path: `/giao-duc/${level.slug}` });
+  return pageMeta({ title: level.seoTitle, description: level.seoDescription, path: `/giao-duc/${level.slug}` });
 }
 
 async function byLevel(kind: ProductKind, levels: string[]): Promise<Card[]> {
