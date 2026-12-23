@@ -12,7 +12,7 @@ describe("PrivacyPolicyPage (Google OAuth branding verification)", () => {
     const text = pageText();
 
     expect(screen.getByRole("heading", { level: 1, name: "Chính sách bảo mật" })).toBeInTheDocument();
-    expect(text).toContain("Có hiệu lực từ 23/11/2026");
+    expect(text).toContain("Có hiệu lực từ 24/12/2026");
     expect(text.length).toBeGreaterThan(4000);
     expect(metadata.alternates?.canonical).toBe("https://www.droneviet.vn/chinh-sach-bao-mat");
   });

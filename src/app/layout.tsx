@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { SiteJsonLd } from "@/components/seo/site-json-ld";
 import { AnnouncementBar } from "@/components/site/announcement-bar";
+import { GoogleTag } from "@/components/seo/google-tag";
 import { ContactDock } from "@/components/site/contact-dock";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <SiteFooter settings={settings} hasParts={hasParts} />
           <ContactDock contact={settings.contact} />
         </AppProviders>
+        <GoogleTag />
       </body>
     </html>
   );

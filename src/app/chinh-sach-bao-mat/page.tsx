@@ -8,7 +8,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Chính sách bảo mật"
-      effective="23/11/2026"
+      effective="24/12/2026"
       intro="Drone Việt (website droneviet.vn, gồm www.droneviet.vn và máy chủ api.droneviet.vn) cung cấp thiết bị drone, giáo trình và dịch vụ cho nghiên cứu và giáo dục. Chính sách này giải thích chúng tôi thu thập, sử dụng, chia sẻ và bảo vệ dữ liệu cá nhân của bạn như thế nào khi bạn truy cập website, đặt hàng, yêu cầu báo giá hoặc đăng nhập bằng email, Google hoặc Zalo. Khi sử dụng website, bạn xác nhận đã đọc chính sách này."
     >
       <LegalSection heading="1. Dữ liệu chúng tôi thu thập">
@@ -42,8 +42,14 @@ export default function PrivacyPolicyPage() {
             duyệt) do nhà cung cấp hạ tầng ghi nhận để vận hành và bảo mật hệ thống.
           </li>
           <li>
-            <strong>Cookie:</strong> website không sử dụng cookie quảng cáo và không cài công cụ phân tích hay theo
-            dõi hành vi của bên thứ ba. Giỏ hàng chỉ nằm trong bộ nhớ trình duyệt của bạn trong phiên truy cập.
+            <strong>Cookie và thống kê truy cập:</strong> website dùng Google Analytics để đếm lượt truy cập, biết
+            khách đến từ đâu (ví dụ Google Tìm kiếm) và trang nào được xem nhiều. Google Analytics đặt cookie trên
+            trình duyệt của bạn và ghi nhận trang đã xem, thời gian, loại thiết bị, trình duyệt và khu vực gần đúng;
+            dữ liệu này không gắn với họ tên, email hay số điện thoại của bạn. Website không sử dụng cookie quảng cáo,
+            và chúng tôi đã tắt việc chia sẻ dữ liệu Google Analytics với Google cho mục đích khác. Bạn có thể chặn
+            cookie trong trình duyệt hoặc cài tiện ích chặn Google Analytics tại
+            https://tools.google.com/dlpage/gaoptout. Giỏ hàng chỉ nằm trong bộ nhớ trình duyệt của bạn trong phiên
+            truy cập.
           </li>
         </ul>
       </LegalSection>
@@ -118,6 +124,10 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong>Google và Zalo:</strong> chỉ khi bạn chủ động chọn đăng nhập bằng các dịch vụ này.
+          </li>
+          <li>
+            <strong>Google Analytics:</strong> dữ liệu thống kê truy cập nêu ở mục 1, do Google xử lý thay mặt chúng
+            tôi để lập báo cáo lượt truy cập.
           </li>
           <li>
             <strong>Cơ quan nhà nước có thẩm quyền:</strong> khi có yêu cầu hợp pháp bằng văn bản.
