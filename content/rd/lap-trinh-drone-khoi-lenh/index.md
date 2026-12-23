@@ -9,8 +9,10 @@ levels: [tieu-hoc, thcs]
 cover: ./bia.webp
 related: [dv-primary-lab, dv-code-fleet]
 imageSource: "Ảnh bìa: ZLEA, CC BY-SA 4.0, Wikimedia Commons. Hình vẽ: Drone Việt"
+seoTitle: "Học lập trình drone bằng khối lệnh: 5 bài tập cho học sinh"
+seoDescription: "Học lập trình drone cho học sinh tiểu học, THCS bằng khối lệnh kéo thả: 5 bài tập từ cất cánh đến vòng lặp và biến, kèm cách tổ chức tiết học an toàn."
 ---
-Lập trình drone biến những khái niệm trừu tượng như trình tự, vòng lặp, biến thành chuyển động thấy được ngay trước mắt. Bài này gồm năm bài tập theo thứ tự khó dần, dùng được với các drone giáo dục lập trình bằng khối lệnh.
+Lập trình drone biến những khái niệm trừu tượng như trình tự, vòng lặp, biến thành chuyển động thấy được ngay trước mắt. Bài này gồm năm bài tập theo thứ tự khó dần, dùng được với các drone giáo dục lập trình bằng khối lệnh. Nếu đang tìm lộ trình học lập trình drone từ đầu, đọc trước bài [Học lập trình drone cho học sinh: bắt đầu từ đâu?](/r-d/hoc-lap-trinh-drone).
 
 ## Chuẩn bị
 
