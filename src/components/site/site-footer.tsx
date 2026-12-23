@@ -53,7 +53,7 @@ export function SiteFooter({ settings, hasParts = true }: { settings: PublicSett
         <Container className="grid gap-10 py-14 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <Logo tone="white" />
-            <p className="mt-4 max-w-sm text-sm leading-6">Giải pháp drone trọn bộ cho giáo dục: thiết bị, giáo trình, đào tạo giáo viên và hỗ trợ suốt năm học.</p>
+            <p className="mt-4 max-w-sm text-sm leading-6">Giải pháp drone, flycam trọn bộ cho giáo dục: cấp 1, 2, 3, đại học, trường quốc tế và trung tâm STEAM. Thiết bị, giáo trình, đào tạo giáo viên và hỗ trợ suốt năm học.</p>
             <dl className="mt-6 grid gap-1.5 text-sm">
               {contact.companyName ? <div className="font-semibold text-white">{contact.companyName}</div> : null}
               <ContactRow label="Zalo" value={contact.zalo} href={contact.zalo ? `https://zalo.me/${contact.zalo}` : undefined} />

@@ -11,7 +11,7 @@ export const SITE_PROFILES = [
   SHOPEE_URL,
 ];
 export const SITE_SUMMARY =
-  "Drone Việt cung cấp giải pháp drone trọn bộ cho giáo dục tại Việt Nam: combo thiết bị cho lớp học, drone và linh kiện, giáo trình theo cấp học, workshop trải nghiệm, hướng dẫn giấy phép và cấp phép bay, cùng trình bay mô phỏng miễn phí trên trình duyệt.";
+  "Drone Việt cung cấp giải pháp drone (flycam) trọn bộ cho giáo dục tại Việt Nam, dành cho cấp 1, 2, 3, đại học, trường quốc tế và trung tâm STEAM: combo thiết bị cho lớp học, drone và linh kiện, giáo trình theo cấp học, workshop trải nghiệm, hướng dẫn giấy phép và cấp phép bay, cùng trình bay mô phỏng miễn phí trên trình duyệt.";
 
 export const absolute = (path: string) => `${SITE_URL}${path}`;
 export const zaloLink = (zalo: string | null) => (zalo ? `https://zalo.me/${zalo}` : null);

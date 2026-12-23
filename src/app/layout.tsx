@@ -20,10 +20,10 @@ const beVietnam = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.droneviet.vn"),
   title: {
-    default: "Drone Việt | Giải pháp drone cho giáo dục",
+    default: "Drone Việt | Drone, flycam cho giáo dục",
     template: "%s | Drone Việt",
   },
-  description: "Drone Việt cung cấp giải pháp drone trọn bộ cho giáo dục: combo lớp học, drone, linh kiện, đào tạo và chứng chỉ.",
+  description: "Drone Việt cung cấp giải pháp drone, flycam trọn bộ cho giáo dục: cấp 1, 2, 3, đại học, trường quốc tế và trung tâm STEAM. Combo lớp học, drone, linh kiện, đào tạo và chứng chỉ.",
   // Pages without their own openGraph inherit this; og:title and og:description fall back to the page's title and description.
   openGraph: { type: "website", siteName: "Drone Việt", locale: "vi_VN" },
   twitter: { card: "summary_large_image" },
